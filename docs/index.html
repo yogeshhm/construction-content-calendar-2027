@@ -1,0 +1,1164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>2027 Construction Lead-Gen Content Calendar</title>
+  <meta name="description" content="Open-source 2027 social media posting calendar for construction companies, builders, contractors, and architects. Filter festivals, hooks, CTAs, and export to Google Calendar or Excel.">
+  <style>
+    :root {
+      --bg-light: #f6f4ef;
+      --bg-dark: #121519;
+      --surface-light: #ffffff;
+      --surface-dark: #1a1f26;
+      --surface-alt-light: #efebe2;
+      --surface-alt-dark: #232a34;
+      --border-light: #ddd6c7;
+      --border-dark: #303946;
+      --text-light: #1c1f24;
+      --text-dark: #eef1f5;
+      --muted-light: #5c636e;
+      --muted-dark: #a2adbc;
+      --accent-light: #c85418;
+      --accent-dark: #f08a4b;
+      --accent-ink-light: #ffffff;
+      --accent-ink-dark: #16100a;
+      --accent-soft-light: #fbe9de;
+      --accent-soft-dark: #3a2316;
+      --high-bg-light: #fde8e2;
+      --high-bg-dark: #431e19;
+      --high-ink-light: #9e2a17;
+      --high-ink-dark: #ffb4a3;
+      --med-bg-light: #fef3d6;
+      --med-bg-dark: #3e3114;
+      --med-ink-light: #875800;
+      --med-ink-dark: #ffd67a;
+      --std-bg-light: #e9edf2;
+      --std-bg-dark: #27303c;
+      --std-ink-light: #435061;
+      --std-ink-dark: #c4cfde;
+      --ok-light: #197149;
+      --ok-dark: #5bd49a;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --border: var(--border-light);
+      --text: var(--text-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --accent-ink: var(--accent-ink-light);
+      --accent-soft: var(--accent-soft-light);
+      --high-bg: var(--high-bg-light);
+      --high-ink: var(--high-ink-light);
+      --med-bg: var(--med-bg-light);
+      --med-ink: var(--med-ink-light);
+      --std-bg: var(--std-bg-light);
+      --std-ink: var(--std-ink-light);
+      --ok: var(--ok-light);
+      --scrollbar-track: #e9e4d8;
+      --scrollbar-thumb: #8d8678;
+
+      color-scheme: light dark;
+      accent-color: var(--accent);
+      scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --border: var(--border-dark);
+        --text: var(--text-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --accent-ink: var(--accent-ink-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --high-bg: var(--high-bg-dark);
+        --high-ink: var(--high-ink-dark);
+        --med-bg: var(--med-bg-dark);
+        --med-ink: var(--med-ink-dark);
+        --std-bg: var(--std-bg-dark);
+        --std-ink: var(--std-ink-dark);
+        --ok: var(--ok-dark);
+        --scrollbar-track: #1b2129;
+        --scrollbar-thumb: #667384;
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --high-bg: light-dark(var(--high-bg-light), var(--high-bg-dark));
+        --high-ink: light-dark(var(--high-ink-light), var(--high-ink-dark));
+        --med-bg: light-dark(var(--med-bg-light), var(--med-bg-dark));
+        --med-ink: light-dark(var(--med-ink-light), var(--med-ink-dark));
+        --std-bg: light-dark(var(--std-bg-light), var(--std-bg-dark));
+        --std-ink: light-dark(var(--std-ink-light), var(--std-ink-dark));
+        --ok: light-dark(var(--ok-light), var(--ok-dark));
+        --scrollbar-track: light-dark(#e9e4d8, #1b2129);
+        --scrollbar-thumb: light-dark(#8d8678, #667384);
+      }
+    }
+
+    @supports not (scrollbar-color: auto) {
+      .table-wrapper { scrollbar-width: auto; }
+      .table-wrapper::-webkit-scrollbar { width: 10px; height: 10px; }
+      .table-wrapper::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 99px; }
+      .table-wrapper::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100svh;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin-inline: auto;
+      padding: 1.25rem;
+    }
+
+    /* Header */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        padding: 1.75rem 2rem;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      margin: 0 0 0.4rem;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      max-width: 64ch;
+      font-size: 0.96rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--accent); }
+    .btn:active { transform: translateY(1px); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-sm {
+      padding: 0.38rem 0.68rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Stats strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+    }
+
+    .stat-num {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .stat-num.accent { color: var(--accent); }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* Filters */
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.65rem;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 0.52rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .field input:focus-visible,
+    .field select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      border-color: var(--accent);
+    }
+
+    .month-pills {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+    }
+
+    .pill {
+      flex: 0 0 auto;
+      padding: 0.35rem 0.72rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .result-count {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .view-toggle button {
+      padding: 0.42rem 0.85rem;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .view-toggle button[aria-pressed="true"] {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .view-toggle button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-high { background: var(--high-bg); color: var(--high-ink); }
+    .badge-medium { background: var(--med-bg); color: var(--med-ink); }
+    .badge-standard { background: var(--std-bg); color: var(--std-ink); }
+    .badge-cat {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    /* Cards view */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .date-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 52px;
+      padding: 0.35rem 0.45rem;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      line-height: 1.05;
+    }
+
+    .date-chip .mon {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .date-chip .day {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .date-chip .dow {
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 0.3rem;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      line-height: 1.3;
+    }
+
+    .card-meta {
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .card-hook {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text);
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive table (Modern Web Guidance pattern) */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(680px, 75vh);
+      container-type: inline-size;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.87rem;
+      --label-date: "Date";
+      --label-event: "Event / Campaign";
+      --label-region: "Region";
+      --label-priority: "Priority";
+      --label-format: "Format";
+      --label-hook: "Lead-Gen Hook";
+      --label-action: "Action";
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface-alt);
+    }
+
+    th, td {
+      padding: 0.72rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    thead th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    caption.sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    @container (width < 700px) {
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      tr {
+        margin: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      tbody th {
+        position: sticky;
+        inset-block-start: 0;
+        background: var(--surface-alt);
+        border-bottom: 1px solid var(--border);
+      }
+      td::before {
+        font-weight: 700;
+        font-size: 0.76rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 0.15rem;
+      }
+      td:nth-child(2)::before { content: var(--label-event); }
+      td:nth-child(3)::before { content: var(--label-region); }
+      td:nth-child(4)::before { content: var(--label-priority); }
+      td:nth-child(5)::before { content: var(--label-format); }
+      td:nth-child(6)::before { content: var(--label-hook); }
+      td:nth-child(7)::before { content: var(--label-action); }
+      td:last-child { border-bottom: 0; }
+    }
+
+    /* Native modal dialog */
+    dialog {
+      max-width: min(640px, 92vw);
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    dialog:modal { overscroll-behavior: contain; }
+
+    dialog::backdrop {
+      background: rgba(10, 12, 16, 0.62);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-inner {
+      padding: 1.4rem 1.5rem 1.5rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .dialog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .dialog-header h1 {
+      font-size: 1.3rem;
+      margin: 0;
+    }
+
+    .detail-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+    }
+
+    .detail-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .dialog-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-top: 0.4rem;
+    }
+
+    .empty {
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      inset-block-end: 1.25rem;
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--surface);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+    }
+
+    .toast.show { opacity: 1; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin: 2rem 0 1rem;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div>
+        <span class="eyebrow">Open-Source Construction Calendar · 2027</span>
+        <h1>2027 Construction Lead-Gen Content Calendar</h1>
+        <p class="subtitle">
+          Every major Indian &amp; global festival, regional observance, industry day, and seasonal campaign mapped with
+          ready-to-copy lead-generation hooks, CTAs, formats, and hashtags. Free for any builder, contractor, architect, or marketer.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="../calendar/construction-calendar-2027.ics" download="construction-calendar-2027.ics">⬇ Download .ICS</a>
+        <a class="btn" href="../data/calendar-2027.csv" download="calendar-2027.csv">⬇ CSV (Excel/Notion)</a>
+        <a class="btn" href="../templates/caption-templates.md">Caption Templates</a>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Calendar summary statistics">
+      <div class="stat">
+        <div class="stat-num" id="statTotal">—</div>
+        <div class="stat-label">Total Posting Days (2027)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num accent" id="statHigh">—</div>
+        <div class="stat-label">High-Priority Lead-Gen Days</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statFestivals">—</div>
+        <div class="stat-label">Festival &amp; Regional Days</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" id="statCampaigns">—</div>
+        <div class="stat-label">Industry &amp; Seasonal Campaigns</div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Filter calendar events">
+      <div class="filter-row">
+        <div class="field">
+          <label for="searchInput">Search</label>
+          <input id="searchInput" type="search" placeholder="e.g., Sankranti, Dasara, Diwali, Christmas…">
+        </div>
+        <div class="field">
+          <label for="priorityFilter">Priority</label>
+          <select id="priorityFilter">
+            <option value="">All priorities</option>
+            <option value="High">High priority only</option>
+            <option value="Medium">Medium priority</option>
+            <option value="Standard">Standard observance</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="categoryFilter">Category</label>
+          <select id="categoryFilter">
+            <option value="">All categories</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="regionFilter">Region contains</label>
+          <select id="regionFilter">
+            <option value="">All regions</option>
+            <option value="Pan-India">Pan-India</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="South">South India</option>
+            <option value="North">North India</option>
+            <option value="West">West India</option>
+            <option value="East">East India</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Global">Global</option>
+          </select>
+        </div>
+      </div>
+      <div class="month-pills" id="monthPills" role="group" aria-label="Filter by month"></div>
+    </section>
+
+    <div class="toolbar">
+      <div class="result-count" id="resultCount">Loading calendar…</div>
+      <div style="display:flex; gap:0.55rem; align-items:center; flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="resetBtn">Reset filters</button>
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button type="button" id="viewCardsBtn" aria-pressed="true">Cards</button>
+          <button type="button" id="viewTableBtn" aria-pressed="false">Table</button>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <div id="cardsView" class="cards-grid"></div>
+
+      <div id="tableView" tabindex="0" role="region" aria-labelledby="calendar-table-caption" class="table-wrapper" hidden>
+        <table>
+          <caption id="calendar-table-caption" class="sr-only">2027 Construction Lead-Generation Content Calendar</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Event / Campaign</th>
+              <th scope="col">Region</th>
+              <th scope="col">Priority</th>
+              <th scope="col">Format</th>
+              <th scope="col">Lead-Gen Hook</th>
+              <th scope="col">Action</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty" hidden>
+        No posting days match your filters. Try clearing your search or switching to <strong>All months</strong>.
+      </div>
+    </main>
+
+    <footer>
+      Open-source MIT Licensed · Copy, fork &amp; share freely ·
+      <a href="../README.md">README</a> ·
+      <a href="../data/calendar-2027.json" download="calendar-2027.json">JSON API</a> ·
+      <a href="../CONTRIBUTING.md">Contribute a Festival</a>
+    </footer>
+  </div>
+
+  <!-- Native light-dismiss modal dialog -->
+  <dialog id="detailDialog" closedby="any" aria-labelledby="dialogTitle">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div>
+          <div id="dialogBadges" style="display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.45rem;"></div>
+          <h1 id="dialogTitle">Event Details</h1>
+          <div id="dialogDate" style="font-size:0.88rem; color:var(--muted); margin-top:0.2rem;"></div>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn btn-sm" aria-label="Close dialog">✕ Close</button>
+        </form>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-box">
+          <div class="detail-label">Region</div>
+          <div id="dialogRegion" style="font-size:0.9rem; font-weight:600;"></div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-label">Post Timing</div>
+          <div id="dialogTiming" style="font-size:0.9rem; font-weight:600;"></div>
+        </div>
+        <div class="detail-box">
+          <div class="detail-label">Format &amp; Best Time (IST)</div>
+          <div id="dialogFormat" style="font-size:0.9rem; font-weight:600;"></div>
+        </div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-label">Lead-Generation Hook</div>
+        <div id="dialogHook" style="font-size:0.95rem;"></div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-label">CTA Idea</div>
+        <div id="dialogCta" style="font-size:0.93rem;"></div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-label">Suggested Hashtags</div>
+        <div id="dialogHashtags" style="font-size:0.86rem; color:var(--accent); word-break:break-word;"></div>
+      </div>
+
+      <div class="detail-box">
+        <div class="detail-label">Notes &amp; Strategy</div>
+        <div id="dialogNotes" style="font-size:0.88rem; color:var(--muted);"></div>
+      </div>
+
+      <div class="dialog-footer">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="copyBriefBtn">Copy Full Post Brief</button>
+          <button type="button" class="btn btn-sm" id="copyTagsBtn">Copy Hashtags</button>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="btn btn-sm">Done</button>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const MONTHS = ["All", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const events = (window.CALENDAR_2027_DATA && window.CALENDAR_2027_DATA.events) || [];
+
+      const state = {
+        month: "All",
+        search: "",
+        priority: "",
+        category: "",
+        region: "",
+        view: "cards",
+        activeEvent: null,
+      };
+
+      const el = (id) => document.getElementById(id);
+      const cardsView = el("cardsView");
+      const tableView = el("tableView");
+      const tableBody = el("tableBody");
+      const emptyState = el("emptyState");
+      const resultCount = el("resultCount");
+      const detailDialog = el("detailDialog");
+      const toast = el("toast");
+      let toastTimer = null;
+
+      // Light-dismiss fallback for browsers without <dialog closedby> (e.g., Safari)
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const outside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        let pressedOutside = false;
+        detailDialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, detailDialog); });
+        detailDialog.addEventListener("pointerup", (e) => {
+          if (pressedOutside && outside(e, detailDialog)) detailDialog.close();
+        });
+      }
+
+      detailDialog.addEventListener("close", () => {
+        detailDialog.returnValue = "";
+      });
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(`Copied ${label}`)).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast(`Copied ${label}`); } catch (_) {}
+        document.body.removeChild(ta);
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function priorityBadge(priority) {
+        const cls = priority === "High" ? "badge-high" : priority === "Medium" ? "badge-medium" : "badge-standard";
+        return `<span class="badge ${cls}">${escapeHtml(priority)}</span>`;
+      }
+
+      function formatBrief(ev) {
+        return [
+          `${ev.event_name} — ${ev.date} (${ev.day_of_week})`,
+          `Format: ${ev.content_type} | Best Time: ${ev.best_time_ist} IST`,
+          `Region: ${ev.region} | Priority: ${ev.priority}`,
+          "",
+          `Hook: ${ev.lead_gen_hook}`,
+          `CTA: ${ev.cta_idea}`,
+          "",
+          `Hashtags: ${ev.hashtags}`,
+          `Notes: ${ev.notes}`,
+        ].join("\n");
+      }
+
+      // Stats
+      el("statTotal").textContent = events.length;
+      el("statHigh").textContent = events.filter((e) => e.priority === "High").length;
+      el("statFestivals").textContent = events.filter((e) => e.category === "Festival" || e.category === "Regional").length;
+      el("statCampaigns").textContent = events.filter((e) => ["Lead-Gen Campaign", "Industry", "Seasonal"].includes(e.category)).length;
+
+      // Populate categories
+      const categories = [...new Set(events.map((e) => e.category))].sort();
+      const catSelect = el("categoryFilter");
+      for (const c of categories) {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        catSelect.appendChild(opt);
+      }
+
+      // Populate month pills
+      const monthPills = el("monthPills");
+      MONTHS.forEach((m, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill";
+        btn.dataset.month = m;
+        btn.textContent = i === 0 ? "All months" : SHORT_MONTHS[i - 1];
+        btn.setAttribute("aria-pressed", m === state.month ? "true" : "false");
+        btn.addEventListener("click", () => {
+          state.month = m;
+          for (const p of monthPills.querySelectorAll(".pill")) {
+            p.setAttribute("aria-pressed", p.dataset.month === m ? "true" : "false");
+          }
+          render();
+        });
+        monthPills.appendChild(btn);
+      });
+
+      function openDetail(ev) {
+        state.activeEvent = ev;
+        el("dialogBadges").innerHTML = `${priorityBadge(ev.priority)}<span class="badge badge-cat">${escapeHtml(ev.category)}</span>`;
+        el("dialogTitle").textContent = ev.event_name;
+        el("dialogDate").textContent = `${ev.date} · ${ev.day_of_week}`;
+        el("dialogRegion").textContent = ev.region;
+        el("dialogTiming").textContent = ev.post_timing;
+        el("dialogFormat").textContent = `${ev.content_type} (${ev.best_time_ist})`;
+        el("dialogHook").textContent = ev.lead_gen_hook;
+        el("dialogCta").textContent = ev.cta_idea;
+        el("dialogHashtags").textContent = ev.hashtags;
+        el("dialogNotes").textContent = ev.notes;
+        detailDialog.showModal();
+      }
+
+      el("copyBriefBtn").addEventListener("click", () => {
+        if (state.activeEvent) copyText(formatBrief(state.activeEvent), "post brief");
+      });
+      el("copyTagsBtn").addEventListener("click", () => {
+        if (state.activeEvent) copyText(state.activeEvent.hashtags, "hashtags");
+      });
+
+      function getFiltered() {
+        const q = state.search.trim().toLowerCase();
+        return events.filter((ev) => {
+          if (state.month !== "All" && ev.month !== state.month) return false;
+          if (state.priority && ev.priority !== state.priority) return false;
+          if (state.category && ev.category !== state.category) return false;
+          if (state.region && !ev.region.toLowerCase().includes(state.region.toLowerCase())) return false;
+          if (q) {
+            const hay = `${ev.event_name} ${ev.lead_gen_hook} ${ev.cta_idea} ${ev.region} ${ev.category} ${ev.hashtags} ${ev.notes}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function render() {
+        const rows = getFiltered();
+        resultCount.textContent = `Showing ${rows.length} of ${events.length} posting days`;
+
+        if (!rows.length) {
+          cardsView.hidden = true;
+          tableView.hidden = true;
+          emptyState.hidden = false;
+          return;
+        }
+        emptyState.hidden = true;
+
+        if (state.view === "cards") {
+          cardsView.hidden = false;
+          tableView.hidden = true;
+          cardsView.innerHTML = rows.map((ev, idx) => {
+            const mIdx = Number(ev.date.slice(5, 7)) - 1;
+            const dayNum = ev.date.slice(8, 10);
+            return `
+              <article class="card">
+                <div class="card-top">
+                  <div class="date-chip" aria-label="${escapeHtml(ev.date)} ${escapeHtml(ev.day_of_week)}">
+                    <span class="mon">${SHORT_MONTHS[mIdx]}</span>
+                    <span class="day">${dayNum}</span>
+                    <span class="dow">${escapeHtml(ev.day_of_week.slice(0, 3))}</span>
+                  </div>
+                  <div class="card-badges">
+                    ${priorityBadge(ev.priority)}
+                    <span class="badge badge-cat">${escapeHtml(ev.category)}</span>
+                  </div>
+                </div>
+                <div>
+                  <h3>${escapeHtml(ev.event_name)}</h3>
+                  <div class="card-meta">${escapeHtml(ev.region)} · ${escapeHtml(ev.content_type)} · ${escapeHtml(ev.best_time_ist)} IST</div>
+                </div>
+                <p class="card-hook">${escapeHtml(ev.lead_gen_hook)}</p>
+                <div class="card-actions">
+                  <button type="button" class="btn btn-primary btn-sm" data-open="${idx}">View Brief</button>
+                  <button type="button" class="btn btn-sm" data-copy-hook="${idx}">Copy Hook</button>
+                  <button type="button" class="btn btn-sm" data-copy-tags="${idx}">Hashtags</button>
+                </div>
+              </article>`;
+          }).join("");
+
+          cardsView.querySelectorAll("[data-open]").forEach((b) =>
+            b.addEventListener("click", () => openDetail(rows[Number(b.dataset.open)]))
+          );
+          cardsView.querySelectorAll("[data-copy-hook]").forEach((b) =>
+            b.addEventListener("click", () => {
+              const ev = rows[Number(b.dataset.copyHook)];
+              copyText(`${ev.lead_gen_hook}\n\n${ev.cta_idea}`, "hook & CTA");
+            })
+          );
+          cardsView.querySelectorAll("[data-copy-tags]").forEach((b) =>
+            b.addEventListener("click", () => copyText(rows[Number(b.dataset.copyTags)].hashtags, "hashtags"))
+          );
+        } else {
+          cardsView.hidden = true;
+          tableView.hidden = false;
+          tableBody.innerHTML = rows.map((ev, idx) => {
+            const mIdx = Number(ev.date.slice(5, 7)) - 1;
+            const dShort = `${SHORT_MONTHS[mIdx]} ${ev.date.slice(8, 10)} (${ev.day_of_week.slice(0, 3)})`;
+            return `
+              <tr>
+                <th scope="row">${escapeHtml(dShort)}</th>
+                <td><strong>${escapeHtml(ev.event_name)}</strong><br><span style="color:var(--muted);font-size:0.78rem;">${escapeHtml(ev.category)}</span></td>
+                <td>${escapeHtml(ev.region)}</td>
+                <td>${priorityBadge(ev.priority)}</td>
+                <td>${escapeHtml(ev.content_type)}<br><span style="color:var(--muted);font-size:0.78rem;">${escapeHtml(ev.best_time_ist)} IST</span></td>
+                <td>${escapeHtml(ev.lead_gen_hook)}</td>
+                <td><button type="button" class="btn btn-sm" data-open-row="${idx}">Details</button></td>
+              </tr>`;
+          }).join("");
+
+          tableBody.querySelectorAll("[data-open-row]").forEach((b) =>
+            b.addEventListener("click", () => openDetail(rows[Number(b.dataset.openRow)]))
+          );
+        }
+      }
+
+      el("searchInput").addEventListener("input", (e) => { state.search = e.target.value; render(); });
+      el("priorityFilter").addEventListener("change", (e) => { state.priority = e.target.value; render(); });
+      el("categoryFilter").addEventListener("change", (e) => { state.category = e.target.value; render(); });
+      el("regionFilter").addEventListener("change", (e) => { state.region = e.target.value; render(); });
+
+      el("viewCardsBtn").addEventListener("click", () => {
+        state.view = "cards";
+        el("viewCardsBtn").setAttribute("aria-pressed", "true");
+        el("viewTableBtn").setAttribute("aria-pressed", "false");
+        render();
+      });
+      el("viewTableBtn").addEventListener("click", () => {
+        state.view = "table";
+        el("viewCardsBtn").setAttribute("aria-pressed", "false");
+        el("viewTableBtn").setAttribute("aria-pressed", "true");
+        render();
+      });
+
+      el("resetBtn").addEventListener("click", () => {
+        state.month = "All";
+        state.search = "";
+        state.priority = "";
+        state.category = "";
+        state.region = "";
+        el("searchInput").value = "";
+        el("priorityFilter").value = "";
+        el("categoryFilter").value = "";
+        el("regionFilter").value = "";
+        for (const p of monthPills.querySelectorAll(".pill")) {
+          p.setAttribute("aria-pressed", p.dataset.month === "All" ? "true" : "false");
+        }
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
